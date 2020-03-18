@@ -8,7 +8,6 @@ Example:
 
 ```
 @EndPoint(src="/")
-
 public class ServerEP implements ServerEndPoint{
 
 	public void onOpen(ServerClient client) {
