@@ -11,18 +11,6 @@ Example:
 
 public class ServerEP implements ServerEndPoint{
 
-	public void onClose(ServerClient client) {
-		System.out.println("Client close");
-	}
-
-	public void onError(ServerClient client, Error error) {
-		System.out.println("Error");
-	}
-
-	public void onMessage(ServerClient client, Message message) {
-		System.out.println("Client: " + message.getString());
-	}
-
 	public void onOpen(ServerClient client) {
 		System.out.println("Server: open");
 		try {
@@ -30,6 +18,18 @@ public class ServerEP implements ServerEndPoint{
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
+	}
+
+	public void onMessage(ServerClient client, Message message) {
+		System.out.println("Client: " + message.getString());
+	}
+
+	public void onError(ServerClient client, Error error) {
+		System.out.println("Error");
+	}
+
+	public void onClose(ServerClient client) {
+		System.out.println("Client close");
 	}
 }
 ```
